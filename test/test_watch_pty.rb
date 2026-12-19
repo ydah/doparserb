@@ -64,15 +64,14 @@ class WatchPTYTest < Test::Unit::TestCase
   end
 
   def test_debug_validation_failure_recovers_after_save
-    write_grammar("validation", "INVALID")
-    File.write(@grammar, "%no-stdlib\n" + File.read(@grammar))
+    grammar = "%no-stdlib\n" + File.read(File.join(FIXTURES, "validation.y"))
+    File.write(@grammar, grammar)
     driver = PTYDriver.doparserb("watch", "grammar.y", "-t", "-o", "parser.c", "--dopa-runtime=off",
                                 "--dopa-set", "motion=off,intro=off", directory: @directory)
     @drivers << driver
     driver.wait_for("* WATCH * CONFLICTS ?  FAILED")
     assert_include(driver.raw_output, "redeclaration")
-    write_grammar("prec", "VALIDATED")
-    File.write(@grammar, "%no-stdlib\n" + File.read(@grammar))
+    File.write(@grammar, grammar.sub("%right '+'\n", "") + "\n/* VALIDATED */\n")
     driver.wait_for("* WATCH * CONFLICTS 0  READY")
     assert_include(File.read(@output), "VALIDATED")
     driver.send_keys("\x03")
