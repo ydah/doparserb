@@ -24,7 +24,7 @@ class PlayPTYTest < Test::Unit::TestCase
     drive_calculator(baseline)
     expected = baseline.all_text
     baseline.close
-    driver = play(build[:executable], env: {"PARSER_READY" => "1"})
+    driver = play(build[:executable], env: {"PARSER_READY" => "1"}, replay: "full")
     driver.wait_for("CALC READY")
     driver.send_keys("1+2*3\n")
     driver.wait_for("=> 7")

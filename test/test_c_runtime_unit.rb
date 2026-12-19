@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "test_helper"
+require_relative "support/runtime_helpers"
 require "erb"
 require "json"
 require "socket"
@@ -11,7 +11,7 @@ require "io/console"
 class CRuntimeUnitTest < Test::Unit::TestCase
   ROOT = File.expand_path("..", __dir__)
   TEMPLATE = File.join(ROOT, "lib/doparserb/runtime/dopa_rt.c.erb")
-  COMPILERS = ["/usr/bin/clang", "/opt/homebrew/Cellar/gcc/16.2.0/bin/gcc-16"].freeze
+  COMPILERS = RuntimeHelpers::COMPILERS
   METADATA = JSON.generate(v: 1, digest: "1234abcd", grammar: "harness.y", text: "abc\n" * 1300)
   ENVIRONMENT = {"DOPAPARSER" => nil, "DOPAPARSER_FD" => nil, "DOPAPARSER_FLUSH" => "batch", "TERM" => "dumb", "NO_COLOR" => "1"}.freeze
 
